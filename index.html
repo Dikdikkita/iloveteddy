@@ -69,7 +69,7 @@
     padding: 4px 6px;
   }
 
-  /* Header Program Bantuan Pemerintah (Biru-Toska-Kuning Khas Jabar & Pendidikan) */
+  /* Header Program Bantuan Pemerintah */
   .gov-hero {
     flex-shrink: 0;
     background: linear-gradient(145deg, #0284c7 0%, #0369a1 60%, #1e3a8a 100%);
@@ -102,22 +102,25 @@
   .logo-wrap {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
-  .logo-badge {
-    width: 42px;
-    height: 42px;
-    background: #fff;
-    border-radius: 12px;
+  .instansi-logos {
     display: flex;
     align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    gap: 5px;
     flex-shrink: 0;
-    color: #0369a1;
+  }
+  .instansi-logo {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 4px;
+    object-fit: contain;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.16);
   }
   .brand-title {
-    font-size: 1.05rem;
+    font-size: 0.96rem;
     font-weight: 800;
     letter-spacing: -0.3px;
     line-height: 1.15;
@@ -126,7 +129,7 @@
     color: #fde047;
   }
   .brand-tagline {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     opacity: 0.9;
     margin-top: 2px;
   }
@@ -134,21 +137,21 @@
     background: rgba(250, 204, 21, 0.2);
     border: 1px solid rgba(250, 204, 21, 0.55);
     color: #fef08a;
-    padding: 5px 10px;
+    padding: 5px 9px;
     border-radius: 999px;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     flex-shrink: 0;
   }
 
   .hero-msg h1 {
-    font-size: 1.18rem;
+    font-size: 1.16rem;
     margin: 0 0 5px;
     font-weight: 800;
     line-height: 1.25;
   }
   .hero-msg p {
-    font-size: 0.81rem;
+    font-size: 0.8rem;
     margin: 0;
     opacity: 0.92;
     line-height: 1.4;
@@ -161,7 +164,61 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 13px;
+  }
+
+  /* Kartu Foto Pimpinan Program */
+  .leaders-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .leaders-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .leaders-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .leader-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .leader-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #0284c7;
+    background: #e2e8f0;
+    margin-bottom: 7px;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.18);
+  }
+  .leader-role {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+  .leader-org {
+    font-size: 0.64rem;
+    color: #64748b;
+    margin-top: 2px;
   }
 
   /* Kartu Detail Paket */
@@ -186,7 +243,7 @@
     color: #64748b;
   }
   .program-info strong {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     color: #0f172a;
   }
   .status-badge {
@@ -242,14 +299,14 @@
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
   .input-group label {
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
     color: #334155;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
   .phone-input-wrap {
     display: flex;
@@ -281,20 +338,43 @@
     color: #0f172a;
     outline: none;
   }
-  .provider-select {
-    width: 100%;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 11px;
-    padding: 11px 12px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: #0f172a;
-    background: #f8fafc;
-    outline: none;
+
+  /* Grid Pilihan Logo Provider */
+  .provider-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
-  .provider-select:focus {
+  .provider-option {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 11px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .provider-option img {
+    width: 34px;
+    height: 22px;
+    object-fit: contain;
+  }
+  .provider-option span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .provider-option.active {
     border-color: #0284c7;
-    background: #fff;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+  }
+  .provider-option.active span {
+    color: #0369a1;
   }
 
   /* Banner Info Subsidi */
@@ -385,24 +465,33 @@
     color: #0284c7;
   }
 
+  /* Strip Logo Provider Partner */
   .partner-strip {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
     padding-top: 10px;
     border-top: 1px solid #e2e8f0;
     font-size: 0.65rem;
     color: #64748b;
   }
-  .p-pill {
+  .partner-logo-box {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-weight: 700;
-    padding: 3px 7px;
-    border-radius: 6px;
+    color: #334155;
+  }
+  .partner-logo-box img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
   }
 
   /* Layar Penuh Video Prank */
@@ -453,11 +542,9 @@
   <header class="gov-hero" id="hero">
     <div class="brand-header">
       <div class="logo-wrap">
-        <div class="logo-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-          </svg>
+        <div class="instansi-logos">
+          <img class="instansi-logo" src="https://dikakita.my.id/gallery/contoh.png" alt="Logo Pemprov Jawa Barat">
+          <img class="instansi-logo" src="https://dikakita.my.id/gallery/contoh.png" alt="Logo Kemendikbud">
         </div>
         <div>
           <div class="brand-title">JABAR <span>JUARA</span> × KEMENDIKBUD</div>
@@ -476,6 +563,25 @@
   <!-- Konten Utama -->
   <main class="main-body" id="portal">
     <div style="display:flex; flex-direction:column; gap:12px;">
+
+      <!-- Kartu Foto Gubernur & Menteri Pendidikan -->
+      <section class="leaders-card">
+        <div class="leaders-label">Inisiator Program Bantuan Kuota Pendidikan</div>
+        <div class="leaders-grid">
+          <div class="leader-item">
+            <img class="leader-avatar" src="https://dikakita.my.id/gallery/contoh.png" alt="Foto Gubernur Jawa Barat">
+            <div class="leader-role">Gubernur Jawa Barat</div>
+            <div class="leader-org">Pemerintah Provinsi Jabar</div>
+          </div>
+          <div class="leader-item">
+            <img class="leader-avatar" src="https://dikakita.my.id/gallery/contoh.png" alt="Foto Menteri Pendidikan">
+            <div class="leader-role">Menteri Pendidikan</div>
+            <div class="leader-org">Kementerian Pendidikan RI</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detail Paket Kuota -->
       <section class="quota-card">
         <div class="quota-row-top">
           <div class="program-info">
@@ -507,7 +613,7 @@
         </div>
       </section>
 
-      <!-- Form Nomor & Provider -->
+      <!-- Form Nomor & Pilihan Provider Berlogo -->
       <section class="form-card">
         <div class="input-group">
           <label for="phone">Nomor HP Aktif (Prabayar / Pascabayar)</label>
@@ -518,14 +624,33 @@
         </div>
 
         <div class="input-group">
-          <label for="provider">Pilih Provider Seluler</label>
-          <select id="provider" class="provider-select">
-            <option value="all">Deteksi Otomatis (Semua Provider)</option>
-            <option value="telkomsel">Telkomsel / by.U</option>
-            <option value="indosat">Indosat Ooredoo / Tri (3)</option>
-            <option value="xl">XL Axiata / AXIS / Live.On</option>
-            <option value="smartfren">Smartfren</option>
-          </select>
+          <label>Pilih Operator / Provider Anda</label>
+          <div class="provider-grid" id="provider-grid">
+            <button type="button" class="provider-option active" data-provider="Telkomsel">
+              <img src="https://dikakita.my.id/gallery/contoh.png" alt="Logo Telkomsel">
+              <span>Telkomsel</span>
+            </button>
+            <button type="button" class="provider-option" data-provider="Indosat">
+              <img src="https://dikakita.my.id/gallery/contoh.png" alt="Logo Indosat">
+              <span>Indosat</span>
+            </button>
+            <button type="button" class="provider-option" data-provider="XL">
+              <img src="https://dikakita.my.id/gallery/contoh.png" alt="Logo XL">
+              <span>XL Axiata</span>
+            </button>
+            <button type="button" class="provider-option" data-provider="AXIS">
+              <img src="https://dikakita.my.id/gallery/contoh.png" alt="Logo AXIS">
+              <span>AXIS</span>
+            </button>
+            <button type="button" class="provider-option" data-provider="Tri">
+              <img src="https://dikakita.my.id/gallery/contoh.png" alt="Logo Tri">
+              <span>Tri (3)</span>
+            </button>
+            <button type="button" class="provider-option" data-provider="Smartfren">
+              <img src="https://dikakita.my.id/gallery/contoh.png" alt="Logo Smartfren">
+              <span>Smartfren</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -555,13 +680,28 @@
         Dengan menekan tombol di atas, Anda menyetujui <u>Ketentuan Penyaluran Bantuan</u> dan siap menerima kejutan paket data.
       </p>
 
+      <!-- Baris Logo Mitra Provider -->
       <div class="partner-strip">
-        <span>Didukung:</span>
-        <span class="p-pill">Telkomsel</span>
-        <span class="p-pill">Indosat</span>
-        <span class="p-pill">XL / AXIS</span>
-        <span class="p-pill">Tri</span>
-        <span class="p-pill">Smartfren</span>
+        <div class="partner-logo-box">
+          <img src="https://dikakita.my.id/gallery/contoh.png" alt="Telkomsel">
+          <span>Telkomsel</span>
+        </div>
+        <div class="partner-logo-box">
+          <img src="https://dikakita.my.id/gallery/contoh.png" alt="Indosat">
+          <span>Indosat</span>
+        </div>
+        <div class="partner-logo-box">
+          <img src="https://dikakita.my.id/gallery/contoh.png" alt="XL">
+          <span>XL/AXIS</span>
+        </div>
+        <div class="partner-logo-box">
+          <img src="https://dikakita.my.id/gallery/contoh.png" alt="Tri">
+          <span>Tri</span>
+        </div>
+        <div class="partner-logo-box">
+          <img src="https://dikakita.my.id/gallery/contoh.png" alt="Smartfren">
+          <span>Smartfren</span>
+        </div>
       </div>
     </div>
   </main>
@@ -583,6 +723,16 @@
   var vid = document.getElementById('vid');
   var err = document.getElementById('err');
   var phoneInput = document.getElementById('phone');
+  var providerBtns = document.querySelectorAll('.provider-option');
+  var selectedProvider = 'Telkomsel';
+
+  providerBtns.forEach(function (item) {
+    item.addEventListener('click', function () {
+      providerBtns.forEach(function (el) { el.classList.remove('active'); });
+      item.classList.add('active');
+      selectedProvider = item.getAttribute('data-provider');
+    });
+  });
 
   btn.addEventListener('click', function () {
     if (!phoneInput.value.trim()) {
@@ -593,7 +743,7 @@
 
     btn.disabled = true;
     spin.style.display = 'inline-block';
-    btnText.textContent = 'Memproses kuota 100GB ke nomor Anda...';
+    btnText.textContent = 'Mengirim kuota 100GB (' + selectedProvider + ')...';
 
     vid.muted = false;
     vid.volume = 1;
